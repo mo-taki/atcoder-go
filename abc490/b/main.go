@@ -30,24 +30,23 @@ func main() {
 	}
 
 	cnt := 0
+	k := 0
 	for range n {
-		c := count(a, b, n)
+		c := count(a, b, k, n)
 		if cnt < c {
 			cnt = c
 		}
 
-		tmp := b[0]
-		b = b[1:]
-		b = append(b, tmp)
+		k++
 	}
 
 	fmt.Fprintln(wr, cnt)
 }
 
-func count(a, b []int, n int) int {
+func count(a, b []int, k, n int) int {
 	cnt := 0
 	for i := range n {
-		if a[i] == b[i] {
+		if a[i] == b[(i+k)%n] {
 			cnt++
 		}
 	}
